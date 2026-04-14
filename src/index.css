@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface font-dm text-white antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(6, 182, 212, 0.08) 0%, transparent 60%),
+      linear-gradient(to bottom right, #070c18, #0a1020);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-cyan-500 text-surface;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyan-500 rounded-full;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply font-mono text-xs tracking-[0.25em] text-cyan-400 uppercase mb-3;
+  }
+
+  .section-heading {
+    @apply font-sora font-bold text-4xl md:text-5xl text-white leading-tight;
+  }
+
+  .card {
+    @apply bg-surface-1 border border-surface-3 rounded-2xl p-6 
+           transition-all duration-300 hover:border-cyan-500/40
+           hover:shadow-[0_0_30px_rgba(6,182,212,0.08)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-cyan-500 text-surface font-sora font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]
+           active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-surface-3 text-white font-sora font-medium
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:border-cyan-500/60 hover:bg-surface-2
+           active:scale-95;
+  }
+
+  .skill-pill {
+    @apply font-mono text-sm px-3 py-1.5 rounded-lg border border-surface-3
+           bg-surface-2 text-slate-300 transition-all duration-200
+           hover:border-cyan-500/50 hover:text-cyan-400 hover:bg-surface-3 cursor-default;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-1 border border-surface-3 rounded-xl px-4 py-3
+           text-white placeholder-slate-500 font-dm
+           focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30
+           transition-all duration-200;
+  }
+}
+
+/* Stagger animation helpers */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+
+/* Glow line */
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.6), transparent);
+}
